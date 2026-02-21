@@ -1,43 +1,85 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Login</title>
-<style>
-body { background:#f4f6f9; font-family:Arial; }
-.login-box {
-    width: 350px;
-    margin: 120px auto;
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
-}
-input, button {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-}
-button {
-    background: #0d6efd;
-    color: white;
-    border: none;
-    border-radius: 5px;
-}
-</style>
+    <title>Login</title>
 </head>
+<style>
+    body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+            background: linear-gradient(135deg, #153e0d, #191952);
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(21, 179, 173, 0.84);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #362c2c;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #25D366;
+            font-size: 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1ebe5d;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 10px;
+        }
+</style>
 <body>
+{% load static %}
+<div class=" login-box">
+    <h2>Login</h2>
 
-<div class="login-box">
-<h3 align="center">Login</h3>
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
 
-<form method="POST">
-{% csrf_token %}
-<input type="text" name="username" placeholder="Username" required>
-<input type="password" name="password" placeholder="Password" required>
-<button type="submit">Login</button>
-</form>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <button type="submit"><a href="{% url 'welcome' %}">Back to Home</a></button>
 
+        <!--<link herf="{C:\Users\shara\OneDrive\Desktop\Student_Teacher_login_project\campus\Vidyon\templates\dashboard.html}" rel="stylesheet">!-->
+    
+       
+    </form>    
 </div>
 
 </body>
 </html>
+
+
+
+

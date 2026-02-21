@@ -1,10 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Teacher Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #153e0d, #191952);
+            color: white;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+        li {
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+        }
+        li:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 200px;
+        }
+        .card h3 {
+            margin-bottom: 15px;
+        }
+        .card .num {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .card a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+        }
+        .card a:hover {
+            background-color: #45a049;
+        }
+
+    </style>
+</head>
+
 <h2>Teacher Dashboard</h2>
 
-<ul>
+<!--<ul>
 <li>View Students</li>
+    <li><a href="/students/">View Student</a></li>
 <li>Upload Marks</li>
+    <li><a href="/upload-marks/">Upload Marks</a></li>
 <li>View Tests</li>
+    <li><a href="/tests/">View Tests</a></li>
 <li>Manage Activities</li>
+    <li><a href="/activities/">Manage Activities</a></li>
 </ul>
 
-<a href="/logout/">Logout</a>
+

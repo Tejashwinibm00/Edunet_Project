@@ -1,0 +1,4 @@
+/* CSS file to silence staticfiles warning */
+body {
+    margin: 0;
+}

@@ -1,0 +1,25 @@
+body { font-family: Arial; background:#f4f6f9; }
+        h1 { text-align:center; }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 30px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        .num {
+            font-size: 36px;
+            color: #007bff;
+        }
+        a {
+            text-decoration: none;
+            display: block;
+            margin-top: 10px;
+            color: #333;
+        }

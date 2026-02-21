@@ -8,6 +8,8 @@ class Student(models.Model):
     roll = models.IntegerField()
     course = models.CharField(max_length=50)
     year = models.IntegerField()
+    latitude = models.FloatField(null=True, blank=True)
+    longitude = models.FloatField(null=True, blank=True)
 
     def __str__(self):
         return self.name
@@ -85,3 +87,21 @@ class Profile(models.Model):
 
     def __str__(self):
         return self.user.username
+    
+
+  #----------------welcome page----------------
+#class Welcome(models.Model):
+
+ #   message = models.CharField(max_length=200)
+
+  #  def __str__(self):
+   #     return self.message
+
+  # -----------------maps----------------
+class Map(models.Model):
+    name = models.CharField(max_length=100)
+    description = models.TextField()
+    image = models.ImageField(upload_to='student-track/')
+
+    def __str__(self):
+        return self.name

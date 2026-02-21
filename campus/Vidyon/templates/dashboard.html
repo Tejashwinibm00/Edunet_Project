@@ -1,86 +1,113 @@
-<!--<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
+
 <head>
     <title>Dashboard</title>
     <style>
-        body { font-family: Arial; background:#f4f6f9; }
-        h1 { text-align:center; }
+        body {
+            font-family: Arial;
+            background: #0ad1ce;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
         .container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
             padding: 30px;
         }
+
         .card {
-            background: white;
+            background: #3eb4cc;
             padding: 25px;
             border-radius: 10px;
             text-align: center;
-            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            box-shadow: 0px 0px 10px rgb(30, 94, 184);
         }
+
         .num {
             font-size: 36px;
             color: #007bff;
         }
+
         a {
             text-decoration: none;
             display: block;
             margin-top: 10px;
             color: #333;
+            text-align: center;
         }
     </style>
 </head>
+
 <body>
-<h1>"VIDYON"</h1>
-<h3><center>{"the energy of knowledge"}</center></h3>
-<h2>Academic & Activity Management Dashboard</h2>
 
-<div class="container">
+    <h1>
+        <center>
+            <h1>"VIDYON"<h1>
+        </center>
+    </h1>
+    <h4>
+        <center>{"the energy of knowledge"}</center>
+    </h4>
+    <h2>
+        <center>Academic & Activity Management</center>
+    </h2>
 
-    <div class="card">
-        <h3>Total Students</h3>
-        <div class="num">{{ students }}</div>
-        <a href="/students/">View</a>
+    <div class="container">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <div class="num">{{ students }}</div>
+            <a href="/students/">View</a>
+
+        </div>
+
+        <div class="card">
+            <h3>Total Teachers</h3>
+            <div class="num">{{ teachers }}</div>
+            <a href="/teachers/">View</a>
+
+        </div>
+
+        <div class="card">
+            <h3>Admissions</h3>
+            <div class="num">{{ admissions }}</div>
+            <a href="/admissions/">View</a>
+
+        </div>
+
+        <div class="card">
+            <h3>Tests</h3>
+            <div class="num">{{ tests }}</div>
+            <a href="/tests/">View</a>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Activities</h3>
+            <div class="num">{{ activities }}</div>
+            <a href="/activities/">View</a>
+        </div>
+
+        <div class="card">
+            <h3>Total Fees (₹)</h3>
+            <div class="num">{{ fees }}</div>
+            <a href="/fees/">View</a>
+        </div>
+
     </div>
-
-    <div class="card">
-        <h3>Total Teachers</h3>
-        <div class="num">{{ teachers }}</div>
-        <a href="/teachers/">View</a>
-    </div>
-
-    <div class="card">
-        <h3>Admissions</h3>
-        <div class="num">{{ admissions }}</div>
-        <a href="/admissions/">View</a>
-    </div>
-
-    <div class="card">
-        <h3>Tests</h3>
-        <div class="num">{{ tests }}</div>
-        <a href="/tests/">View</a>
-    </div>
-
-    <div class="card">
-        <h3>Activities</h3>
-        <div class="num">{{ activities }}</div>
-        <a href="/activities/">View</a>
-    </div>
-
-    <div class="card">
-        <h3>Total Fees (₹)</h3>
-        <div class="num">{{ fees }}</div>
-        <a href="/fees/">View</a>
-    </div>
-
-</div>
-
 </body>
-</html>!-->
+
+</html>
 
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <title>Dashboard</title>
 
@@ -88,148 +115,86 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
-        body { background:#f4f6f9; }
+        body {
+            background: #f4f6f9;
+        }
+
         .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
             height: 100vh;
-            background: #212529;
-            padding: 15px;
+            width: 200px;
+            background: #164c7f;
+            padding: 20px;
             color: white;
         }
+
         .sidebar a {
             color: white;
             display: block;
-            padding: 10px;
+            padding: 12px 20px;
             text-decoration: none;
+            font-size: 16px;
         }
+
         .sidebar a:hover {
             background: #0d6efd;
             border-radius: 5px;
         }
+
         .card {
             border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            height: 160px;
+            width: radius=10px;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 20px;
+            text-align: center;
+            justify-content: center;
+            display: flex;
+            flex-direction: column;
+            left: 190px;
+        }
+
+        .main-content {
+            margin-left: 220px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .card-container {
+            width: 80%;
+            margin-left: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
         }
     </style>
 </head>
 
 <body>
+    <div class="container-fluid">
+        <div class="row">
 
-<div class="container-fluid">
-    <div class="row">
-
-        <!-- Sidebar -->
-        <div class="col-md-2 sidebar">
-            <h4>Dashboard</h4>
-            <a href="/">Home</a>
-            <a href="/students/">Students</a>
-            <a href="/teachers/">Teachers</a>
-            <a href="/admissions/">Admissions</a>
-            <a href="/tests/">Tests</a>
-            <a href="/fees/">Fees</a>
-            <a href="/activities/">Activities</a>
-            <a href="/admin/">Admin</a>
-        </div>
-
-        <!-- Main Content -->
-        <div class="col-md-10 p-4">
-
-            <h3>Academic & Activity Management Dashboard</h3>
-
-            <!-- Statistics Cards -->
-            <div class="row g-3 mt-3">
-
-                <div class="col-md-4">
-                    <div class="card shadow p-3 text-center">
-                        <h5>Students</h5>
-                        <h2>{{ students }}</h2>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card shadow p-3 text-center">
-                        <h5>Teachers</h5>
-                        <h2>{{ teachers }}</h2>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card shadow p-3 text-center">
-                        <h5>Admissions</h5>
-                        <h2>{{ admissions }}</h2>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card shadow p-3 text-center">
-                        <h5>Tests</h5>
-                        <h2>{{ tests }}</h2>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card shadow p-3 text-center">
-                        <h5>Activities</h5>
-                        <h2>{{ activities }}</h2>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card shadow p-3 text-center">
-                        <h5>Total Fees (₹)</h5>
-                        <h2>{{ fees }}</h2>
-                    </div>
-                </div>
-
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h2>Dashboard</h2>
+                <a href="/">Home</a>
+                <a href="/students/">Students</a>
+                <a href="/teachers/">Teachers</a>
+                <a href="/admissions/">Admissions</a>
+                <a href="/tests/">Tests</a>
+                <a href="/fees/">Fees</a>
+                <a href="/activities/">Activities</a>
+                <a href="/admin/">Admin</a>
+                <a href="/student-track/">Student Map</a>
+                <a href="/logout/">Logout</a>
             </div>
-
-            <!-- Charts -->
-            <div class="row mt-4">
-
-                <div class="col-md-6">
-                    <div class="card p-3 shadow">
-                        <h5>Academic Overview</h5>
-                        <canvas id="barChart"></canvas>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="card p-3 shadow">
-                        <h5>Activity Distribution</h5>
-                        <canvas id="pieChart"></canvas>
-                    </div>
-                </div>
-
-            </div>
-
         </div>
-
-    </div>
-</div>
-
-<script>
-const barCtx = document.getElementById('barChart');
-
-new Chart(barCtx, {
-    type: 'bar',
-    data: {
-        labels: ['Students','Teachers','Admissions','Tests'],
-        datasets: [{
-            data: [{{ students }}, {{ teachers }}, {{ admissions }}, {{ tests }}]
-        }]
-    }
-});
-
-const pieCtx = document.getElementById('pieChart');
-
-new Chart(pieCtx, {
-    type: 'pie',
-    data: {
-        labels: ['Activities','Fees'],
-        datasets: [{
-            data: [{{ activities }}, {{ fees }}]
-        }]
-    }
-});
-</script>
-
 </body>
+
 </html>

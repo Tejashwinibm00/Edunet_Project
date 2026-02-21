@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register - VIDYON</title>
+</head>
+<style>
+  body {
+  font-family: Arial;
+  background: linear-gradient(to right, #1c82be, #14B8A6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.form-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 300px;
+  text-align: center;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+button {
+  background: #2117a4;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+}
+</style>
+<body>
+{% load static %}
+<div class=" registerform-box">
+    <h2>Register</h2>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+        <button type="submit">Register</button><a href="{% url 'login' %}"></a>
+        
+        <link rel="stylesheet" href="{% static 'css/register.css' %}">
+
+    </form>  
+    <form>
+        <link href="{% static 'css/welcome.css' %}" rel="stylesheet">
+        <a href="{% url 'login' %}">Already have an account? Login</a>
+    </form>
+    <form>
+       <!---<link href="C:\Users\shara\OneDrive\Desktop\Student_Teacher_login_project\campus\Vidyon\templates\welcome.html" rel="stylesheet">
+        <button type="submit"><a href="{% url 'welcome' %}">Back to Home</a></button>!-->
+     
+        
+    </form>
+    <form>
+    <div class="card">
+        <h2>"The Energy of Knowledge"</h2>
+    </form>
+   
+</body>
+</html>

@@ -20,6 +20,8 @@ from django.urls import path,include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('Vidyon.urls')),
+
 ]
-from Vidyon import views
-path('teacher/dashboard/',views.teacher_dashboard, name='teacher_dashboard'),
+#from Vidyon import views
+#path('teacher/dashboard/',views.teacher_dashboard, name='teacher_dashboard'),
+

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Student Live Location</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    #map {
+      height: 80vh;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .status {
+      font-size: 20px;
+      padding: 10px;
+      font-weight: bold;
+      background-color: #f8f9fa;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .controls {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      transition: background-color 0.3s;
+    }
+
+    .btn-inside {
+      background-color: #28a745;
+    }
+
+    /* Green */
+    .btn-outside {
+      background-color: #dc3545;
+    }
+
+    /* Red */
+    .btn-live {
+      background-color: #007bff;
+    }
+
+    /* Blue */
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="status" id="status">Detecting location...</div>
+
+  <div id="map"></div>
+
+  <div class="controls">
+    <button class="btn-inside" onclick="simulateInside()">Simulate ALWAYS Inside</button>
+    <button class="btn-outside" onclick="simulateOutside()">Simulate ALWAYS Outside</button>
+    <button class="btn-live" onclick="startLiveTracking()">📍 Live Location</button>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    // 🔹 Campus center (Change to your campus coordinates)
+    const campusLat = 12.9716;
+    const campusLng = 77.5946;
+    const campusRadius = 300; // meters
+
+    // Map Initialization
+    var map = L.map('map').setView([campusLat, campusLng], 16);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    // Add campus circle
+    var circle = L.circle([campusLat, campusLng], {
+      color: '#00FF00',
+      fillColor: '#00FF00',
+      fillOpacity: 0.15,
+      radius: campusRadius
+    }).addTo(map);
+
+    var studentMarker;
+    var watchId = null;
+
+    // --- Core Logic ---
+
+    function updateMarker(lat, lng) {
+      const studentPos = L.latLng(lat, lng);
+      const campusPos = L.latLng(campusLat, campusLng);
+
+      if (!studentMarker) {
+        studentMarker = L.marker([lat, lng]).addTo(map)
+          .bindPopup("Student Location")
+          .openPopup();
+      } else {
+        studentMarker.setLatLng([lat, lng]);
+      }
+
+      map.setView([lat, lng]);
+      checkCampusStatus(studentPos, campusPos);
+    }
+
+    function checkCampusStatus(studentPos, campusPos) {
+      const distance = studentPos.distanceTo(campusPos);
+      const statusDiv = document.getElementById("status");
+
+      if (distance <= campusRadius) {
+        statusDiv.innerHTML = "✅ Student is INSIDE Campus";
+        statusDiv.style.color = "green";
+      } else {
+        statusDiv.innerHTML = "❌ Student is OUTSIDE Campus";
+        statusDiv.style.color = "red";
+      }
+    }
+
+    // --- Simulation Functions ---
+
+    function stopLiveTracking() {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+        console.log("Live tracking stopped for simulation.");
+      }
+    }
+
+    function simulateInside() {
+      stopLiveTracking();
+      // Move to exact center
+      updateMarker(campusLat, campusLng);
+      alert("Simulating: Student moved INSIDE campus center.");
+    }
+
+    function simulateOutside() {
+      stopLiveTracking();
+      // Move 500m North (approx 0.0045 deg lat change)
+      const outsideLat = campusLat + 0.005;
+      updateMarker(outsideLat, campusLng);
+      alert("Simulating: Student moved OUTSIDE (500m away).");
+    }
+
+    // --- Live Tracking Functions ---
+
+    function startLiveTracking() {
+      if (watchId !== null) return; // Already tracking
+
+      document.getElementById("status").innerHTML = "🛰️ Acquiring Live Signal...";
+      document.getElementById("status").style.color = "blue";
+
+      if (navigator.geolocation) {
+        watchId = navigator.geolocation.watchPosition(
+          (position) => {
+            updateMarker(position.coords.latitude, position.coords.longitude);
+          },
+          showError,
+          { enableHighAccuracy: true, timeout: 5000 }
+        );
+      } else {
+        alert("Geolocation not supported!");
+      }
+    }
+
+    function showError(error) {
+      console.error("Geolocation error:", error);
+      const statusDiv = document.getElementById("status");
+      statusDiv.innerHTML = "❌ Location access denied or unavailable.";
+      statusDiv.style.color = "red";
+    }
+
+    // Start with live tracking by default
+    startLiveTracking();
+
+  </script>
+
+</body>
+
+</html>
